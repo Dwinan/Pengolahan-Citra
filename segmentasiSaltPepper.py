@@ -30,7 +30,6 @@ def resize_image(img, new_width=400):
 # NOISE ADDITION
 # ===============================
 def add_salt_pepper_noise(img, amount=0.02):
-    """Menambahkan noise Salt & Pepper"""
     noisy = img.copy()
     # Salt (white pixels)
     num_salt = int(amount * img.size)
@@ -47,7 +46,6 @@ def add_salt_pepper_noise(img, amount=0.02):
 # RESTORATION FILTER
 # ===============================
 def median_filter(img, kernel_size=3):
-    """Filter Median untuk menghilangkan Salt & Pepper noise"""
     pad = kernel_size // 2
     padded = np.pad(img, pad, mode='edge')
     H, W = img.shape
@@ -177,7 +175,6 @@ def edge_and_segment(img_gray, operator_func, name):
 # MSE CALCULATION
 # ===============================
 def calculate_mse(img1, img2):
-    """Menghitung Mean Squared Error antara dua gambar"""
     mse = np.mean((img1.astype(np.float32) - img2.astype(np.float32)) ** 2)
     return mse
 
@@ -185,18 +182,18 @@ def calculate_mse(img1, img2):
 # MAIN PROGRAM
 # ===============================
 def main():
-    # Ganti dengan path gambar Anda
+    # Path Gambar
     path = r"D:/Nanda/skripsi pengcit/landscape.png"
     
     print("="*70)
     print("PROGRAM SEGMENTASI - SALT & PEPPER NOISE DAN RESTORASI")
     print("="*70)
     
-    # Load dan resize
+    # Load dan Resize
     img_original = load_image(path)
     img_original = resize_image(img_original, new_width=400)
     
-    # Definisi operator
+    # Definisi Operator
     operators = [
         ("Roberts", roberts_operator),
         ("Prewitt", prewitt_operator),
@@ -364,4 +361,5 @@ def main():
     plt.show()
 
 if __name__ == "__main__":
+
     main()
